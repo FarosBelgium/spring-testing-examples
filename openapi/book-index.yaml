@@ -1,0 +1,62 @@
+openapi: 3.0.0
+info:
+  title: Book index service
+  description: Book index service
+  version: 1.0.0
+servers:
+  - url: "http://localhost:20000"
+paths:
+  /books:
+    get:
+      operationId: getBooks
+      tags:
+        - book
+      parameters:
+        - name: keyword
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        200:
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Book"
+          description: success
+  /books/{isbn}:
+    get:
+      operationId: getBookByISBN
+      tags:
+        - book
+      parameters:
+        - name: isbn
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Book"
+        400:
+          description: not a valid ISBN
+        404:
+          description: book not found
+components:
+  schemas:
+    Book:
+      type: object
+      additionalProperties: false
+      properties:
+        isbn:
+          type: string
+        title:
+          type: string
+        author:
+          type: string
